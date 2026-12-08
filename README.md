@@ -34,3 +34,4 @@ python vf.py check box-01 "VF{...}"
 
 ## EULA
 By using this platform, you agree to the terms in [EULA.md](EULA.md).
+

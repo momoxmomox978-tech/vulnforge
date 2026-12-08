@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 import os
 import sys
 import argparse
@@ -7,11 +7,11 @@ import subprocess
 import urllib.request
 from pathlib import Path
 
-# تفعيل دعم الألوان (ANSI) في ويندوز
+# طھظپط¹ظٹظ„ ط¯ط¹ظ… ط§ظ„ط£ظ„ظˆط§ظ† (ANSI) ظپظٹ ظˆظٹظ†ط¯ظˆط²
 if os.name == 'nt':
     os.system('')
 
-# --- إعدادات الألوان ---
+# --- ط¥ط¹ط¯ط§ط¯ط§طھ ط§ظ„ط£ظ„ظˆط§ظ† ---
 class C:
     HEADER = '\033[95m'
     BLUE = '\033[94m'
@@ -22,13 +22,13 @@ class C:
     ENDC = '\033[0m'
     BOLD = '\033[1m'
 
-# --- المسارات ---
+# --- ط§ظ„ظ…ط³ط§ط±ط§طھ ---
 CONFIG_DIR = Path.home() / ".vulnforge"
 BOXES_DIR = CONFIG_DIR / "boxes"
 CONFIG_DIR.mkdir(parents=True, exist_ok=True)
 BOXES_DIR.mkdir(parents=True, exist_ok=True)
 
-# رابط قائمة الأهداف (سنغيره لاحقاً لرابط حسابك على GitHub)
+# ط±ط§ط¨ط· ظ‚ط§ط¦ظ…ط© ط§ظ„ط£ظ‡ط¯ط§ظپ (ط³ظ†ط؛ظٹط±ظ‡ ظ„ط§ط­ظ‚ط§ظ‹ ظ„ط±ط§ط¨ط· ط­ط³ط§ط¨ظƒ ط¹ظ„ظ‰ GitHub)
 INDEX_URL = "https://raw.githubusercontent.com/momoxmomox978-tech/vulnforge/main/targets/index.json"
 
 def print_banner():
@@ -95,11 +95,11 @@ def cmd_boot(args):
         print(f"{C.CYAN}    Web: http://localhost:8080{C.ENDC}")
         print(f"{C.CYAN}    SSH: ssh admin@localhost -p 2222{C.ENDC}")
         
-        # عرض التلميحات
+        # ط¹ط±ط¶ ط§ظ„طھظ„ظ…ظٹط­ط§طھ
         data = fetch_targets()
         box_info = next((b for b in data.get("boxes", []) if b["id"] == box_id), None)
         if box_info and "hints" in box_info:
-            print(f"\n{C.WARNING}--- Hints (تلميحات) ---{C.ENDC}")
+            print(f"\n{C.WARNING}--- Hints (طھظ„ظ…ظٹط­ط§طھ) ---{C.ENDC}")
             for hint in box_info["hints"]:
                 print(f"{C.WARNING}- {hint}{C.ENDC}")
                 
