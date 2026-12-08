@@ -29,7 +29,7 @@ CONFIG_DIR.mkdir(parents=True, exist_ok=True)
 BOXES_DIR.mkdir(parents=True, exist_ok=True)
 
 # رابط قائمة الأهداف (سنغيره لاحقاً لرابط حسابك على GitHub)
-INDEX_URL = "https://raw.githubusercontent.com/YOURUSER/vulnforge/main/targets/index.json"
+INDEX_URL = "https://raw.githubusercontent.com/momoxmomox978-tech/vulnforge/main/targets/index.json"
 
 def print_banner():
     banner = rf"""{C.CYAN}{C.BOLD}
