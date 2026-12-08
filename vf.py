@@ -7,11 +7,11 @@ import subprocess
 import urllib.request
 from pathlib import Path
 
-# طھظپط¹ظٹظ„ ط¯ط¹ظ… ط§ظ„ط£ظ„ظˆط§ظ† (ANSI) ظپظٹ ظˆظٹظ†ط¯ظˆط²
+# Enable ANSI colors on Windows
 if os.name == 'nt':
     os.system('')
 
-# --- ط¥ط¹ط¯ط§ط¯ط§طھ ط§ظ„ط£ظ„ظˆط§ظ† ---
+# --- Colors ---
 class C:
     HEADER = '\033[95m'
     BLUE = '\033[94m'
@@ -22,13 +22,12 @@ class C:
     ENDC = '\033[0m'
     BOLD = '\033[1m'
 
-# --- ط§ظ„ظ…ط³ط§ط±ط§طھ ---
+# --- Paths ---
 CONFIG_DIR = Path.home() / ".vulnforge"
 BOXES_DIR = CONFIG_DIR / "boxes"
 CONFIG_DIR.mkdir(parents=True, exist_ok=True)
 BOXES_DIR.mkdir(parents=True, exist_ok=True)
 
-# ط±ط§ط¨ط· ظ‚ط§ط¦ظ…ط© ط§ظ„ط£ظ‡ط¯ط§ظپ (ط³ظ†ط؛ظٹط±ظ‡ ظ„ط§ط­ظ‚ط§ظ‹ ظ„ط±ط§ط¨ط· ط­ط³ط§ط¨ظƒ ط¹ظ„ظ‰ GitHub)
 INDEX_URL = "https://raw.githubusercontent.com/momoxmomox978-tech/vulnforge/main/targets/index.json"
 
 def print_banner():
@@ -42,6 +41,7 @@ def print_banner():
                                       __/ |     
                                      |___/      
 {C.ENDC}{C.BLUE}      Ethical Hacking Training Platform
+{C.ENDC}{C.GREEN}      Created by Anas Khashan
 {C.ENDC}"""
     print(banner)
 
@@ -81,7 +81,7 @@ def cmd_boot(args):
     
     if not check_img.stdout.strip():
         print(f"{C.WARNING}[*] Image not found. Building {box_id}... (This might take a few minutes){C.ENDC}")
-        build_path = Path(__file__).parent / "targets" / "easy" / box_id
+        build_path = Path(__file__).parent / "targets" / "beginner" / box_id
         if not run_cmd(f"docker build -t {image_name} {build_path}", "Failed to build image. Check Docker."):
             return
         print(f"{C.GREEN}[+] Build successful.{C.ENDC}")
@@ -95,11 +95,11 @@ def cmd_boot(args):
         print(f"{C.CYAN}    Web: http://localhost:8080{C.ENDC}")
         print(f"{C.CYAN}    SSH: ssh admin@localhost -p 2222{C.ENDC}")
         
-        # ط¹ط±ط¶ ط§ظ„طھظ„ظ…ظٹط­ط§طھ
+        # Print Hints
         data = fetch_targets()
         box_info = next((b for b in data.get("boxes", []) if b["id"] == box_id), None)
         if box_info and "hints" in box_info:
-            print(f"\n{C.WARNING}--- Hints (طھظ„ظ…ظٹط­ط§طھ) ---{C.ENDC}")
+            print(f"\n{C.WARNING}--- HINTS ---{C.ENDC}")
             for hint in box_info["hints"]:
                 print(f"{C.WARNING}- {hint}{C.ENDC}")
                 
