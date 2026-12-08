@@ -10,7 +10,15 @@ FLAGS_FILE = Path(__file__).parent / "flags.json"
 def get_hashed_flags():
     if not FLAGS_FILE.exists():
         return {}
-    return json.loads(FLAGS_FILE.read_text())
+    contents = FLAGS_FILE.read_text(encoding="utf-8-sig")
+    if not contents.strip():
+        raise ValueError(f"Flags file is empty: {FLAGS_FILE}")
+    try:
+        return json.loads(contents)
+    except json.JSONDecodeError as exc:
+        raise ValueError(
+            f"Invalid JSON in flags file {FLAGS_FILE}: {exc}"
+        ) from exc
 
 class FlagSubmission(BaseModel):
     box_id: str
