@@ -1,0 +1,4 @@
+# Backup config
+DB_USER=admin
+DB_PASS=supersecret
+FLAG=VF{easy_b01_backup_exposed_a7f2}
