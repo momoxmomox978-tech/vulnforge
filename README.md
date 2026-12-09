@@ -1,4 +1,4 @@
-﻿# VulnForge v1.2.0 🚀
+# VulnForge v1.2.0 🚀
 
 **Created by:** Anas Khashan
 
