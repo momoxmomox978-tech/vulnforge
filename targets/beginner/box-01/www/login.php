@@ -1,15 +1,25 @@
 <?php
 $error = "";
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $username = $_POST['username'];
-    $password = $_POST['password'];
+    $username = $_POST['username'] ?? '';
+    $password = $_POST['password'] ?? '';
     
-    // الثغرة: SQL Injection
-    if (strpos($username, "'") !== false || $username == "admin") {
-        $error = "Login successful! Flag: VF{easy_b01_sqli_admin_9c4e}";
+    $conn = new mysqli("localhost", "root", "", "vulnforge_db");
+    
+    if ($conn->connect_error) {
+        die("Connection failed: " . $conn->connect_error);
+    }
+    
+    $query = "SELECT * FROM users WHERE username='$username' AND password='$password'";
+    $result = $conn->query($query);
+    
+    if ($result && $result->num_rows > 0) {
+        $row = $result->fetch_assoc();
+        $error = "Login successful! Flag: " . $row['flag'];
     } else {
         $error = "Invalid credentials.";
     }
+    $conn->close();
 }
 ?>
 <!DOCTYPE html>

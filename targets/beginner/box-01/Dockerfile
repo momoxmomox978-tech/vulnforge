@@ -5,8 +5,9 @@ RUN apt-get update && apt-get install -y \
     apache2 \
     php \
     libapache2-mod-php \
-    openssh-server \
+    php-mysql \
     mariadb-server \
+    openssh-server \
     sudo \
     && rm -rf /var/lib/apt/lists/*
 
@@ -29,9 +30,14 @@ RUN rm -f /var/www/html/index.html && \
 RUN echo "VF{easy_b01_ssh_weak_b3d1}" > /root/flag.txt && chmod 600 /root/flag.txt
 RUN echo "VF{easy_b01_backup_exposed_a7f2}" > /var/www/html/backup/config.bak
 
+# Setup DB
+COPY setup.sql /setup.sql
+
 # Entrypoint
 RUN echo '#!/bin/bash' > /entrypoint.sh && \
     echo 'service mariadb start' >> /entrypoint.sh && \
+    echo 'sleep 5' >> /entrypoint.sh && \
+    echo 'mysql < /setup.sql' >> /entrypoint.sh && \
     echo 'service ssh start' >> /entrypoint.sh && \
     echo 'service apache2 start' >> /entrypoint.sh && \
     echo 'tail -f /dev/null' >> /entrypoint.sh && \

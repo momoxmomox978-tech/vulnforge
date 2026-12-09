@@ -1,17 +1,17 @@
-﻿# VulnForge v1.1.0 🚀
+﻿# VulnForge v1.2.0 🚀
 
 **Created by:** Anas Khashan
 
-VulnForge is an open-source platform for practicing ethical hacking and penetration testing. It provides intentionally vulnerable targets (Docker containers) that you can download and run locally.
+VulnForge is an open-source platform for practicing ethical hacking. It provides intentionally vulnerable targets (Docker containers) that you can download and run locally.
 
 📢 **Join our Telegram Channel for updates and new challenges:**
 👉 [VulnForge Official](https://t.me/VulnForge_Official)
 
-## 🆕 What's New in v1.1.0
-- **Real Flag Validation:** Integrated with a FastAPI validation server. No more fake flags!
-- **Progress Tracking:** New `vf.py stats` command to track your completed targets.
-- **Security Fixes:** Removed hardcoded passwords from public files. Replaced insecure `shell=True` with safe subprocess lists.
-- **Better Error Handling:** Improved messages when Docker is not running or connection fails.
+## 🆕 What's New in v1.2.0
+- **Major Stability Update:** Fixed 23 critical bugs reported by the community.
+- **Real Validation:** Flags are now validated correctly via the FastAPI server.
+- **Quality of Life:** Added `vf.py stop` command, fixed CLI help, and improved error handling.
+- **Security Note:** Added best practices for using VMs.
 
 ## Quick Start
 
@@ -20,7 +20,7 @@ VulnForge is an open-source platform for practicing ethical hacking and penetrat
 
 2. **Start the Validation Server:**
    `cd validation-server`
-   `pip install fastapi uvicorn`
+   `pip install -r requirements.txt`
    `python app.py`
 
 3. **Start a Target (in a new terminal):**
