@@ -8,10 +8,10 @@ VulnForge is an open-source platform for practicing ethical hacking. It provides
 👉 [VulnForge Official](https://t.me/VulnForge_Official)
 
 ## 🆕 What's New in v1.2.0
-- **Major Stability Update:** Fixed 23 critical bugs reported by the community.
-- **Real Validation:** Flags are now validated correctly via the FastAPI server.
-- **Quality of Life:** Added `vf.py stop` command, fixed CLI help, and improved error handling.
+- **Major Stability Update:** Fixed 23 critical bugs (SQLi, Flags, CLI).
+- **Real Database:** The SQL Injection challenge now uses a real MariaDB database.
 - **Security Note:** Added best practices for using VMs.
+- **Quality of Life:** New `stop` command, better CLI help.
 
 ## Quick Start
 
