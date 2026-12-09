@@ -1,25 +1,29 @@
 #!/bin/bash
 set -e
 
-# Start MariaDB service
-service mariadb start
+# Ubuntu 20.04 exposes the MariaDB init script as "mysql".
+service mysql start
 
-# Wait for MariaDB to be fully ready (up to 30 seconds)
+# Wait for MariaDB to become ready (up to 30 seconds)
 for i in {1..30}; do
-    if mysqladmin ping -h "localhost" --silent; then
+    if mysqladmin --protocol=socket ping --silent; then
         echo "MariaDB is ready!"
         break
+    fi
+    if [ "$i" -eq 30 ]; then
+        echo "MariaDB did not become ready within 30 seconds." >&2
+        exit 1
     fi
     echo "Waiting for MariaDB..."
     sleep 1
 done
 
 # Import the database
-mysql < /setup.sql
+mysql --protocol=socket < /setup.sql
 
 # Start SSH and Apache
 service ssh start
 service apache2 start
 
 # Keep container running
-tail -f /dev/null
+exec tail -f /dev/null

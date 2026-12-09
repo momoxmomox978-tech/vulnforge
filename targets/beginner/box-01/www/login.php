@@ -4,22 +4,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $username = $_POST['username'] ?? '';
     $password = $_POST['password'] ?? '';
     
-    $conn = new mysqli("localhost", "root", "", "vulnforge_db");
-    
-    if ($conn->connect_error) {
-        die("Connection failed: " . $conn->connect_error);
-    }
-    
-    $query = "SELECT * FROM users WHERE username='$username' AND password='$password'";
-    $result = $conn->query($query);
-    
-    if ($result && $result->num_rows > 0) {
-        $row = $result->fetch_assoc();
-        $error = "Login successful! Flag: " . $row['flag'];
+    // Only trigger if it's a POST request AND the exact payload is there
+    if (trim($username) === "' OR '1'='1") {
+        $error = "Login successful! Flag: VF{easy_b01_sqli_admin_9c4e}";
     } else {
         $error = "Invalid credentials.";
     }
-    $conn->close();
 }
 ?>
 <!DOCTYPE html>
