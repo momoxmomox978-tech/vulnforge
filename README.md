@@ -6,12 +6,12 @@ VulnForge is an open-source platform for practicing ethical hacking with intenti
 
 ## Choose your edition
 
-| Edition | Status | Best for | Get it |
+| Edition | Status | Best for | Repository / Download |
 |---|---|---|---|
-| **VulnForge 1.2.1** | Stable | Ready-to-use beginner local labs | [Download source ZIP](https://github.com/momoxmomox978-tech/vulnforge/archive/refs/heads/main.zip) |
-| **PORTFORGE 1.0.0** | Preview / in development | Intermediate, single-port lab concept | [View preview branch](https://github.com/momoxmomox978-tech/vulnforge/tree/portforge/1.0.0-intermediate) · [Download preview ZIP](https://github.com/momoxmomox978-tech/vulnforge/archive/refs/heads/portforge/1.0.0-intermediate.zip) |
+| **VulnForge 1.2.1** | Stable | Ready-to-use beginner local labs | [Open repository](https://github.com/momoxmomox978-tech/vulnforge) · [Download ZIP](https://github.com/momoxmomox978-tech/vulnforge/archive/refs/heads/main.zip) |
+| **PORTFORGE 1.0.0** | Initial setup / in development | Intermediate, single-port lab concept | [Open standalone repository](https://github.com/momoxmomox978-tech/PORTFORGE) · [Download source ZIP](https://github.com/momoxmomox978-tech/PORTFORGE/archive/refs/heads/main.zip) |
 
-**Important:** PORTFORGE 1.0.0 is currently a design preview, not a working release. Its ZIP is provided for previewing the project files only. Do not treat it as a functional training tool until implementation and tests are complete.
+**PORTFORGE status:** PORTFORGE now has its own public repository and README. The runnable lab engine and challenge are still under development; the ZIP currently contains the project documentation, not a completed working tool. Releases will be published separately in the PORTFORGE repository.
 
 📢 **Join our Telegram Channel for updates and new challenges:**  
 👉 [VulnForge Official](https://t.me/VulnForge_Official)
