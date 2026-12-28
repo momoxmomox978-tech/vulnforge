@@ -4,10 +4,19 @@
 
 VulnForge is an open-source platform for practicing ethical hacking with intentionally vulnerable Docker targets. Run the targets locally in an isolated lab environment.
 
+## Choose your edition
+
+| Edition | Status | Best for | Get it |
+|---|---|---|---|
+| **VulnForge 1.2.1** | Stable | Ready-to-use beginner local labs | [Download source ZIP](https://github.com/momoxmomox978-tech/vulnforge/archive/refs/heads/main.zip) |
+| **PORTFORGE 1.0.0** | Preview / in development | Intermediate, single-port lab concept | [View preview branch](https://github.com/momoxmomox978-tech/vulnforge/tree/portforge/1.0.0-intermediate) · [Download preview ZIP](https://github.com/momoxmomox978-tech/vulnforge/archive/refs/heads/portforge/1.0.0-intermediate.zip) |
+
+**Important:** PORTFORGE 1.0.0 is currently a design preview, not a working release. Its ZIP is provided for previewing the project files only. Do not treat it as a functional training tool until implementation and tests are complete.
+
 📢 **Join our Telegram Channel for updates and new challenges:**  
 👉 [VulnForge Official](https://t.me/VulnForge_Official)
 
-## What's New in v1.2.1
+## VulnForge 1.2.1 — What's New
 
 - **Accurate progress tracking:** Each accepted flag is saved separately; a target is completed only after all its flags are solved.
 - **Local-only target ports:** Docker services are published on `127.0.0.1`, not exposed to your network.
@@ -15,7 +24,7 @@ VulnForge is an open-source platform for practicing ethical hacking with intenti
 - **Health endpoint:** Check the validation service at `http://127.0.0.1:8000/health`.
 - **Reliable progress storage:** CLI progress writes are atomic and tolerate a damaged stats file.
 
-## Quick Start
+## Quick Start — VulnForge 1.2.1
 
 ### Requirements
 - Python 3.10+
