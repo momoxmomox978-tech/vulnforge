@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.2.1",
   "boxes": [
     {
       "id": "box-01",
@@ -7,6 +7,7 @@
       "level": "beginner",
       "type": "docker",
       "description": "A beginner-friendly web server with 3 easy flags.",
+      "flag_count": 3,
       "hints": [
         "Try SQL Injection on the login page: ' OR '1'='1",
         "Check for exposed files like /backup/config.bak",
