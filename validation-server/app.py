@@ -4,21 +4,44 @@ import hashlib
 import hmac
 import json
 import re
+import threading
+import time
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field
 
 app = FastAPI(title="VulnForge Validation Server", version="1.2.1")
 FLAGS_FILE = Path(__file__).parent / "flags.json"
 BOX_ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
 
+# Simple in-memory brute-force protection for /check.
+RATE_LIMIT_MAX_ATTEMPTS = 30
+RATE_LIMIT_WINDOW_SECONDS = 60.0
+_attempts: dict[str, list[float]] = {}
+_attempts_lock = threading.Lock()
+
+# Cache the parsed flag map keyed by (mtime_ns, size) so the file is not
+# re-read and re-validated on every single request.
+_flags_cache: dict[str, Any] = {"key": None, "value": None}
+_flags_lock = threading.Lock()
+
 
 def get_hashed_flags() -> dict[str, list[str]]:
     """Load and validate the server-side flag hash map."""
     if not FLAGS_FILE.is_file():
         raise HTTPException(status_code=500, detail="Flags file is missing.")
+
+    try:
+        stat = FLAGS_FILE.stat()
+        cache_key = (stat.st_mtime_ns, stat.st_size)
+    except OSError as exc:
+        raise HTTPException(status_code=500, detail="Flags file is unreadable or invalid.") from exc
+
+    with _flags_lock:
+        if _flags_cache["key"] == cache_key and _flags_cache["value"] is not None:
+            return _flags_cache["value"]
 
     try:
         data: Any = json.loads(FLAGS_FILE.read_text(encoding="utf-8-sig"))
@@ -45,13 +68,16 @@ def get_hashed_flags() -> dict[str, list[str]]:
             raise HTTPException(status_code=500, detail=f"Duplicate flag hash for {box_id}.")
         validated[box_id] = hashes
 
+    with _flags_lock:
+        _flags_cache["key"] = cache_key
+        _flags_cache["value"] = validated
     return validated
 
 
 class FlagSubmission(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
 
-    box_id: str = Field(min_length=1, max_length=64, pattern=r"^[a-z0-9][a-z0-9-]*$")
+    box_id: str = Field(min_length=1, max_length=64, pattern=r"^[a-z0-9][a-z0-9-]{0,63}$")
     flag: str = Field(min_length=1, max_length=512)
 
 
@@ -62,8 +88,25 @@ def health() -> dict[str, str]:
     return {"status": "ok", "service": "vulnforge-validation"}
 
 
+def _rate_limit(request: Request | None) -> None:
+    """Reject clients that send too many flag submissions in a short window."""
+    if request is None:
+        return
+    client = request.client.host if request.client else "unknown"
+    now = time.monotonic()
+    cutoff = now - RATE_LIMIT_WINDOW_SECONDS
+    with _attempts_lock:
+        recent = [t for t in _attempts.get(client, []) if t > cutoff]
+        if len(recent) >= RATE_LIMIT_MAX_ATTEMPTS:
+            _attempts[client] = recent
+            raise HTTPException(status_code=429, detail="Too many attempts. Try again later.")
+        recent.append(now)
+        _attempts[client] = recent
+
+
 @app.post("/check")
-def check_flag(submission: FlagSubmission) -> dict[str, int | bool | str]:
+def check_flag(submission: FlagSubmission, request: Request = None) -> dict[str, int | bool | str]:
+    _rate_limit(request)
     flags = get_hashed_flags()
     box_flags = flags.get(submission.box_id)
     if box_flags is None:
