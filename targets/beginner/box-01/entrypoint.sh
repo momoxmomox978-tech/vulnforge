@@ -1,6 +1,11 @@
 #!/bin/bash
 set -e
 
+# Create the root flag at container start so it is not baked into an image layer.
+umask 077
+printf '%s\n' "VF{easy_b01_ssh_weak_b3d1}" > /root/flag.txt
+chmod 600 /root/flag.txt
+
 # Ubuntu 20.04 exposes the MariaDB init script as "mysql".
 service mysql start
 
