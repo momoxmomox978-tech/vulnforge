@@ -16,8 +16,6 @@ RUN rm -f /var/www/html/index.html && \
     echo "DirectoryIndex index.php index.html" >> /etc/apache2/apache2.conf && \
     chown -R www-data:www-data /var/www/html
 
-RUN echo "VF{easy_b01_ssh_weak_b3d1}" > /root/flag.txt && chmod 600 /root/flag.txt
-
 COPY setup.sql /setup.sql
 COPY entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
