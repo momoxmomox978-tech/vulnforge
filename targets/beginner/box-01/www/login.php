@@ -4,7 +4,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $username = $_POST['username'] ?? '';
     $password = $_POST['password'] ?? '';
 
-    $conn = new mysqli("127.0.0.1", "vulnforge_app", "vulnforge_app_password", "vulnforge_db");
+    $db_host = getenv('DB_HOST') ?: '127.0.0.1';
+    $db_user = getenv('DB_USER') ?: 'vulnforge_app';
+    $db_pass = getenv('DB_PASS') ?: 'vulnforge_app_password';
+    $db_name = getenv('DB_NAME') ?: 'vulnforge_db';
+    $conn = new mysqli($db_host, $db_user, $db_pass, $db_name);
     if ($conn->connect_error) {
         $error = "Database connection error.";
     } else {
